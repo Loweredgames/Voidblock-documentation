@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Documentazione completa della custom map Voidblock per Minecraft.">
+    <title>Voidblock Documentation</title>
+    <link rel="icon" type="image/x-icon" href="../images/icons/favicon.ico">
+    <link rel="stylesheet" href="docs.css">
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.17/dist/purify.min.js" integrity="sha384-P0JNneQf81HOl9VwNXK76cQ9VMD6Nfsnepxb0cCOg8+UzEdzgPHAPV4wVQrvYQSx" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js" integrity="sha384-948ahk4ZmxYVYOc+rxN1H2gM1EJ2Duhp7uHtZ4WSLkV4Vtx5MUqnV+l7u9B+jFv+" crossorigin="anonymous"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Vai al contenuto</a>
+    <header class="docs-header">
+        <div class="docs-header-inner">
+            <a class="docs-brand" href="../documentation.html" aria-label="Apri la pagina con tutte le documentazioni">
+                <span class="docs-brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6V2zm8 1.5V8h4.5L14 3.5zM8 10v2h8v-2H8zm0 4v2h8v-2H8zm0 4v1h6v-1H8z"/></svg>
+                </span>
+                <span>
+                    <strong>Voidblock</strong>
+                    <small>Documentation</small>
+                </span>
+            </a>
+            <button class="docs-menu-button" id="docs-menu-button" type="button" aria-expanded="false" aria-controls="docs-sidebar" aria-label="Apri menu">
+                <span></span><span></span><span></span>
+                <span class="visually-hidden">Apri menu</span>
+            </button>
+            <div class="docs-version-picker">
+                <label for="docs-version-select">Versioni:</label>
+                <select id="docs-version-select" aria-label="Seleziona la versione Voidblock e Minecraft">
+                </select>
+            </div>
+            <div class="docs-search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 105.1 13l4.2 4.2 1.4-1.4-4.2-4.2A7.5 7.5 0 0010.5 3zm0 2a5.5 5.5 0 110 11 5.5 5.5 0 010-11z"/></svg>
+                <label class="visually-hidden" for="docs-search-input">Cerca nella documentazione</label>
+                <input id="docs-search-input" type="search" placeholder="Cerca nella documentazione..." autocomplete="off">
+                <div class="docs-search-results" id="docs-search-results" hidden></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="docs-layout">
+        <aside class="docs-sidebar" id="docs-sidebar">
+            <nav id="docs-sidebar-nav" aria-label="Navigazione documentazione"></nav>
+        </aside>
+
+        <main class="docs-main" id="main-content">
+            <nav class="docs-breadcrumb" aria-label="Breadcrumb">
+                <a href="../index.html">Block Maps Changelogs</a>
+                <span>/</span>
+                <a href="../documentation.html">Voidblock</a>
+                <span>/</span>
+                <a id="docs-breadcrumb-version" href="#overview">26.3</a>
+                <span>/</span>
+                <a id="docs-breadcrumb-page" href="#overview">Panoramica</a>
+            </nav>
+            <article class="docs-content" id="docs-content" aria-live="polite">
+                <p class="docs-loading">Caricamento documentazione...</p>
+            </article>
+            <nav class="docs-pagination" id="docs-pagination" aria-label="Pagine della documentazione"></nav>
+        </main>
+
+        <aside class="docs-toc" aria-label="Indice pagina">
+            <p>In questa pagina</p>
+            <nav id="docs-toc-list"></nav>
+        </aside>
+    </div>
+
+    <script src="docs.js"></script>
+</body>
+</html>
