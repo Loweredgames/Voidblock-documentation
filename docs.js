@@ -42,6 +42,8 @@ const versionSelect = document.getElementById('docs-version-select');
 const breadcrumbVersion = document.getElementById('docs-breadcrumb-version');
 const breadcrumbPage = document.getElementById('docs-breadcrumb-page');
 const lastUpdate = document.getElementById('docs-last-update');
+const workInProgress = document.getElementById('docs-work-in-progress');
+const workInProgressClose = document.getElementById('docs-work-in-progress-close');
 const searchCache = new Map();
 
 // Stato runtime: versione selezionata, richiesta pagina corrente e ricerca differita.
@@ -662,6 +664,10 @@ function closeMenu() {
     menuButton.setAttribute('aria-expanded', 'false');
     menuButton.focus();
 }
+
+workInProgressClose.addEventListener('click', () => {
+    workInProgress.hidden = true;
+});
 
 menuButton.addEventListener('click', () => {
     const open = sidebar.classList.toggle('open');

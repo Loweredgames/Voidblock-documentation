@@ -328,6 +328,47 @@ a {
     padding: 1.5rem 0 5rem;
 }
 
+.docs-work-in-progress {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 0 1.25rem;
+    padding: 0.65rem 0.75rem 0.65rem 1rem;
+    border: 1px solid rgba(255, 193, 92, 0.48);
+    border-radius: 8px;
+    background: rgba(255, 193, 92, 0.1);
+    color: #f8dfad;
+    font-size: 0.88rem;
+    line-height: 1.45;
+}
+
+.docs-work-in-progress[hidden] {
+    display: none;
+}
+
+.docs-work-in-progress strong {
+    color: #ffd98a;
+}
+
+.docs-work-in-progress button {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    border: 1px solid rgba(255, 193, 92, 0.36);
+    border-radius: 6px;
+    background: rgba(255, 193, 92, 0.08);
+    color: #ffd98a;
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.docs-work-in-progress button:hover {
+    background: rgba(255, 193, 92, 0.18);
+}
+
 .docs-breadcrumb {
     display: flex;
     gap: 0.5rem;
