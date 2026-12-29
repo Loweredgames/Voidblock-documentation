@@ -1,3 +1,4 @@
+/* Tema globale e colori condivisi dalla documentazione. */
 :root {
     color-scheme: dark;
     --docs-bg: #111111;
@@ -60,6 +61,7 @@ a {
     white-space: nowrap;
 }
 
+/* Intestazione e controlli principali. */
 .docs-header {
     position: sticky;
     top: 0;
@@ -77,7 +79,7 @@ a {
     margin: 0 auto;
     padding: 0 1.25rem;
     display: grid;
-    grid-template-columns: 220px 300px minmax(220px, 1fr);
+    grid-template-columns: 220px 320px minmax(220px, 1fr);
     justify-content: space-between;
     align-items: center;
     gap: 1.5rem;
@@ -151,7 +153,7 @@ a {
     box-sizing: border-box;
     min-width: 0;
     width: 100%;
-    max-width: 300px;
+    max-width: 350px;
     height: 42px;
     padding: 0 2rem 0 0.75rem;
     border: 1px solid var(--docs-border);
@@ -259,6 +261,7 @@ a {
     display: none;
 }
 
+/* Struttura principale e navigazione laterale. */
 .docs-layout {
     display: grid;
     grid-template-columns: 220px minmax(0, 760px) 180px;
@@ -358,6 +361,7 @@ a {
     color: var(--docs-muted);
 }
 
+/* Contenuto Markdown, version banner e tipografia. */
 .docs-content h1,
 .docs-content h2,
 .docs-content h3 {
@@ -589,6 +593,70 @@ a {
 .docs-wiki-layout {
     max-width: 760px;
     margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    column-gap: 1.25rem;
+    row-gap: 0;
+}
+
+.docs-wiki-layout > .docs-version-banner,
+.docs-wiki-layout > h1,
+.docs-wiki-layout > .wiki-entry-gallery,
+.docs-wiki-layout > h2:not(:first-of-type),
+.docs-wiki-layout > table,
+.docs-wiki-layout > .wiki-recipe-links,
+.docs-wiki-layout > .wiki-category-tree,
+.docs-wiki-layout > pre,
+.docs-wiki-layout > .recipe-grid,
+.docs-wiki-layout > .docs-callout {
+    grid-column: 1 / -1;
+}
+
+.docs-wiki-layout > .docs-version-banner {
+    grid-row: 1;
+}
+
+.docs-wiki-layout > h1 {
+    grid-row: 2;
+}
+
+.docs-wiki-layout > h2:first-of-type {
+    grid-column: 1;
+    grid-row: 3;
+    margin-top: 0;
+}
+
+.docs-wiki-layout > p {
+    grid-column: 1;
+}
+
+.docs-wiki-layout > p:nth-of-type(1) {
+    grid-row: 4;
+}
+
+.docs-wiki-layout > p:nth-of-type(2) {
+    grid-row: 5;
+}
+
+.docs-wiki-layout > p:nth-of-type(3) {
+    grid-row: 6;
+}
+
+.docs-wiki-layout > .docs-callout {
+    grid-column: 1;
+    grid-row: 6;
+}
+
+.docs-wiki-layout > .wiki-entry-layout {
+    grid-column: 2;
+    grid-row: 3 / span 4;
+    float: none;
+    width: 320px;
+    margin: 0;
+}
+
+.docs-wiki-layout > .wiki-entry-gallery {
+    grid-row: 7;
 }
 
 .docs-wiki-layout h1 {
@@ -649,6 +717,7 @@ a {
     border-color: var(--docs-accent);
 }
 
+/* Schede wiki, gallerie, pannelli dati e accordion. */
 .wiki-category-tree {
     margin: 1.5rem 0;
 }
@@ -662,12 +731,20 @@ a {
     display: flex;
     align-items: center;
     justify-content: center;
+    position: relative;
     padding: 0.75rem 1rem;
     color: var(--docs-text);
-    background: transparent;
+    background: rgba(157, 124, 255, 0.055);
+    border: 1px solid transparent;
     cursor: pointer;
     list-style: none;
     text-align: center;
+    transition: background 160ms ease, border-color 160ms ease;
+}
+
+.wiki-category-tree summary:hover {
+    border-color: rgba(157, 124, 255, 0.28);
+    background: rgba(157, 124, 255, 0.12);
 }
 
 .wiki-category-tree summary::-webkit-details-marker {
@@ -676,12 +753,29 @@ a {
 
 .wiki-category-tree summary::after {
     content: "⌄";
-    margin-left: auto;
-    color: var(--docs-muted);
+    position: absolute;
+    right: 0.75rem;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(157, 124, 255, 0.38);
+    border-radius: 7px;
+    background: rgba(157, 124, 255, 0.18);
+    margin-left: 0;
+    color: var(--docs-accent-soft);
 }
 
 .wiki-category-tree details[open] summary::after {
     content: "⌃";
+    border-color: var(--docs-accent);
+    background: var(--docs-accent);
+    color: #fff;
+}
+
+.wiki-category-tree details[open] > summary {
+    border-color: rgba(157, 124, 255, 0.32);
+    background: rgba(157, 124, 255, 0.14);
 }
 
 .wiki-category-items {
@@ -690,6 +784,24 @@ a {
     justify-content: center;
     gap: 0.5rem;
     padding: 0.5rem 0.75rem 0.85rem;
+}
+
+.wiki-category-items details {
+    width: 100%;
+    border: 1px solid var(--docs-border);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.018);
+}
+
+.wiki-category-items details + details {
+    margin-top: 0.45rem;
+}
+
+.wiki-category-items details summary {
+    min-height: 40px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
 }
 
 .wiki-category-items a {
@@ -719,6 +831,15 @@ a {
     color: #fff;
 }
 
+.wiki-category-items a img {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.42));
+}
+
 .wiki-entry-footer {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -744,6 +865,201 @@ a {
     font-size: 0.82rem;
 }
 
+.wiki-entry-layout {
+    float: right;
+    width: 320px;
+    margin: 0 0 1.25rem 1.25rem;
+}
+
+.wiki-entry-main {
+    min-width: 0;
+}
+
+.wiki-entry-visual {
+    min-height: 330px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    overflow: hidden;
+    border: 1px solid var(--docs-border);
+    border-radius: 12px;
+    background:
+        radial-gradient(circle at 50% 38%, rgba(157, 124, 255, 0.16), transparent 36%),
+        linear-gradient(145deg, #252525, #151515);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.24);
+}
+
+.wiki-entry-image {
+    width: 128px;
+    height: 128px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 14px 10px rgba(0, 0, 0, 0.48));
+}
+
+.wiki-entry-name {
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+.wiki-entry-description {
+    margin-top: 1.25rem;
+}
+
+.wiki-entry-description h2 {
+    margin-top: 0;
+}
+
+.wiki-entry-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    clear: both;
+    margin-top: 1rem;
+}
+
+.wiki-entry-gallery figure {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--docs-border);
+    border-radius: 9px;
+    background: var(--docs-panel);
+}
+
+.wiki-entry-gallery img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: block;
+    object-fit: cover;
+}
+
+.wiki-entry-gallery figcaption {
+    padding: 0.55rem 0.65rem;
+    color: var(--docs-muted);
+    font-size: 0.72rem;
+    line-height: 1.35;
+}
+
+.wiki-entry-info {
+    position: static;
+    width: 320px;
+    overflow: hidden;
+    border: 1px solid var(--docs-border);
+    border-radius: 14px;
+    background: var(--docs-panel);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+}
+
+.wiki-entry-info h2 {
+    margin: 0;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--docs-border);
+    font-size: 1rem;
+    text-align: left;
+}
+
+.wiki-entry-info-header {
+    min-height: 104px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    border-bottom: 1px solid var(--docs-border);
+    border-radius: 13px 13px 0 0;
+    background:
+        radial-gradient(circle at 50% 55%, rgba(157, 124, 255, 0.14), transparent 45%),
+        var(--docs-panel-raised);
+}
+
+.wiki-entry-info-header > span {
+    color: var(--docs-muted);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.wiki-entry-info-header img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 8px 5px rgba(0, 0, 0, 0.48));
+}
+
+.wiki-entry-info-row {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: center;
+    min-height: 48px;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid var(--docs-border);
+    font-size: 0.82rem;
+}
+
+.wiki-entry-info-row:last-child {
+    border-bottom: 0;
+}
+
+.wiki-entry-info-row > span {
+    color: var(--docs-muted);
+}
+
+.wiki-entry-info-row strong,
+.wiki-entry-info-row code {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.wiki-recipe-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 1rem 0 1.5rem;
+}
+
+.wiki-recipe-links a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 0.75rem;
+    border: 1px solid var(--docs-border);
+    border-radius: 9px;
+    background: var(--docs-panel);
+    color: var(--docs-text);
+    text-decoration: none;
+}
+
+.wiki-recipe-links a:hover {
+    border-color: var(--docs-accent);
+    background: var(--docs-panel-raised);
+}
+
+.wiki-recipe-links img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.wiki-recipe-links span,
+.wiki-recipe-links strong,
+.wiki-recipe-links small {
+    display: block;
+}
+
+.wiki-recipe-links small {
+    margin-top: 0.2rem;
+    color: var(--docs-muted);
+}
+
 .wiki-info-grid div {
     display: flex;
     flex-direction: column;
@@ -760,6 +1076,7 @@ a {
     text-transform: uppercase;
 }
 
+/* Tabelle e contenuti tabellari delle pagine Markdown. */
 .docs-content table {
     width: 100%;
     border-collapse: collapse;
@@ -868,6 +1185,7 @@ a {
     margin: 1.25rem 0;
 }
 
+/* Visualizzatore ricette in stile inventario Minecraft. */
 .minecraft-recipe {
     width: fit-content;
     display: grid;
@@ -1100,16 +1418,22 @@ a {
     }
 
     .docs-header-inner {
-        grid-template-columns: 190px 280px minmax(180px, 1fr);
+        grid-template-columns: 190px 330px minmax(180px, 1fr);
         gap: 1rem;
     }
 
     .docs-version-picker select {
-        max-width: 300px;
+        max-width: 330px;
     }
 }
 
 @media (max-width: 760px) {
+    .docs-wiki-layout {
+        display: block;
+        max-width: 760px;
+        margin: 0 auto;
+    }
+
     .docs-header {
         height: auto;
         min-height: 68px;
@@ -1137,7 +1461,7 @@ a {
     }
 
     .docs-version-picker select {
-        width: min(280px, 65vw);
+        width: min(320px, 65vw);
         max-width: none;
     }
 
@@ -1210,6 +1534,29 @@ a {
 
     .wiki-info-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wiki-entry-layout {
+        float: none;
+        width: 100%;
+        margin: 1.25rem 0;
+    }
+
+    .wiki-entry-info {
+        position: static;
+        width: 100%;
+    }
+
+    .wiki-entry-visual {
+        min-height: 280px;
+    }
+
+    .wiki-entry-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .wiki-recipe-links {
+        grid-template-columns: 1fr;
     }
 
     .docs-content table {

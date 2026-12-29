@@ -7,23 +7,25 @@ const documentationConfig = {
     defaultVersion: '26.3',
     minecraftVersions: ['26.3', '26.2', '26.1', '1.21.11'],
     releaseLabels: {
-        '26.3': 'Voidblock 7.3.3 - Minecraft 26.3',
-        '26.2': 'Voidblock 7.3.1 - Minecraft 26.2',
-        '26.1': 'Voidblock 7.3.0 - Minecraft 26.1',
-        '1.21.11': 'Voidblock 7.0.0 - Minecraft 1.21.11'
+        '26.3': 'Minecraft 26.3 - Voidblock 7.3.3',
+        '26.2': 'Minecraft 26.2 - Voidblock 7.3.1',
+        '26.1': 'Minecraft 26.1 - Voidblock 7.3.0',
+        '1.21.11': 'Minecraft 1.21.11 - Voidblock 7.0.0'
     },
     pages: [
         { id: 'overview', file: 'overview.md', title: 'Panoramica', navGroup: 'Voidblock', previous: null, next: 'installation', folder: 'pages' },
         { id: 'installation', file: 'installation.md', title: 'Installazione', navGroup: 'Voidblock', previous: 'overview', next: 'structure', folder: 'pages' },
         { id: 'structure', file: 'structure.md', title: 'Struttura della mappa', navGroup: 'Tecnica', previous: 'installation', next: 'code', folder: 'pages', versioned: true },
         { id: 'code', file: 'code.md', title: 'Codice e datapack', navGroup: 'Tecnica', previous: 'structure', next: 'recipes', folder: 'pages' },
-        { id: 'mob_gland', file: 'mob_gland.md', title: 'Ghiandola del mob', navGroup: 'Contenuti', previous: 'code', next: 'recipes', folder: 'wiki', wiki: true, versioned: true },
-        { id: 'recipes', file: 'recipes.md', title: 'Ricette custom', navGroup: 'Contenuti', previous: 'mob_gland', next: 'faq', folder: 'pages' },
+        { id: 'mob_gland', file: 'mob_gland.md', title: 'Ghiandola del mob', navGroup: 'Contenuti', previous: 'code', next: 'crystal_block', folder: 'wiki', wiki: true, versioned: true },
+        { id: 'crystal_block', file: 'crystal_block.md', title: 'Cristallo Voidblock', navGroup: 'Contenuti', previous: 'mob_gland', next: 'recipes', folder: 'wiki', wiki: true, versioned: true },
+        { id: 'recipes', file: 'recipes.md', title: 'Ricette custom', navGroup: 'Contenuti', previous: 'crystal_block', next: 'faq', folder: 'pages' },
         { id: 'faq', file: 'faq.md', title: 'FAQ', navGroup: 'Contenuti', previous: 'recipes', next: 'troubleshooting', folder: 'pages' },
         { id: 'troubleshooting', file: 'troubleshooting.md', title: 'Risoluzione problemi', navGroup: 'Risorse', previous: 'faq', next: null, folder: 'pages' }
     ]
 };
 
+// Collezioni derivate dalla configurazione centrale per renderizzare menu e contenuti.
 const pages = documentationConfig.pages;
 const minecraftVersions = documentationConfig.minecraftVersions;
 const releaseLabels = documentationConfig.releaseLabels;
@@ -42,17 +44,13 @@ const breadcrumbPage = document.getElementById('docs-breadcrumb-page');
 const lastUpdate = document.getElementById('docs-last-update');
 const searchCache = new Map();
 
+// Stato runtime: versione selezionata, richiesta pagina corrente e ricerca differita.
+// La versione parte sempre dal default configurato ad ogni nuovo caricamento.
 let selectedVersion = documentationConfig.defaultVersion;
 let loadRequest = 0;
 let searchTimer;
 
-try {
-    const storedVersion = localStorage.getItem('voidblock-minecraft-version');
-    if (minecraftVersions.includes(storedVersion)) selectedVersion = storedVersion;
-} catch {
-    // Storage may be unavailable in private or restricted browser contexts.
-}
-
+// Genera automaticamente il selettore delle release senza duplicarlo nel markup.
 function buildVersionPicker() {
     const fragment = document.createDocumentFragment();
     minecraftVersions.forEach(version => {
@@ -64,6 +62,7 @@ function buildVersionPicker() {
     versionSelect.replaceChildren(fragment);
 }
 
+// Genera il menu laterale raggruppando le pagine per sezione di navigazione.
 function buildSidebar() {
     const fragment = document.createDocumentFragment();
     let currentGroup = null;
@@ -92,25 +91,7 @@ buildSidebar();
 versionSelect.value = selectedVersion;
 breadcrumbVersion.textContent = releaseLabels[selectedVersion];
 
-async function syncLastUpdateFromMainIndex() {
-    try {
-        const response = await fetch('../index.html', { cache: 'no-cache' });
-        if (!response.ok) return;
-
-        const html = await response.text();
-        const mainDocument = new DOMParser().parseFromString(html, 'text/html');
-        const updateText = Array.from(mainDocument.querySelectorAll('i'))
-            .map(element => element.textContent.trim())
-            .find(text => text.startsWith('Ultimo Aggiornamento:'));
-
-        if (updateText) lastUpdate.textContent = updateText;
-    } catch {
-        // The markup fallback remains available if the main page cannot be read.
-    }
-}
-
-syncLastUpdateFromMainIndex();
-
+// Utilita HTML: evita l'inserimento di testo non sicuro nei template renderizzati.
 function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, character => ({
         '&': '&amp;',
@@ -121,6 +102,7 @@ function escapeHtml(value) {
     })[character]);
 }
 
+// Converte il Markdown in testo semplice per l'indicizzazione della ricerca.
 function plainText(markdown) {
     return markdown
         .replace(/```[\s\S]*?```/g, ' ')
@@ -130,6 +112,7 @@ function plainText(markdown) {
         .trim();
 }
 
+// Separa la pagina dall'eventuale ancoraggio della sezione nell'URL.
 function getHashParts() {
     const [pageId = 'overview', sectionId] = (location.hash || '#overview')
         .replace(/^#/, '')
@@ -137,6 +120,7 @@ function getHashParts() {
     return { pageId, sectionId };
 }
 
+// Restituisce la pagina richiesta oppure la panoramica come fallback.
 function findPage(id) {
     return pages.find(page => page.id === id) || pages[0];
 }
@@ -145,6 +129,7 @@ function cacheKey(page) {
     return `${selectedVersion}:${page.id}`;
 }
 
+// Risolve il file Markdown della pagina nella release Minecraft selezionata.
 async function resolvePageFile(page) {
     if (!page.folder) return null;
 
@@ -157,6 +142,7 @@ async function resolvePageFile(page) {
     }
 }
 
+// Nasconde le voci del menu che non esistono nella release corrente.
 async function updateSidebarAvailability() {
     await Promise.all(pages.map(async page => {
         const resolved = await resolvePageFile(page);
@@ -167,6 +153,7 @@ async function updateSidebarAvailability() {
     }));
 }
 
+// Evidenziazione codice: decodifica le entita prima di applicare gli span sintattici.
 function decodeCodeEntities(value) {
     const textarea = document.createElement('textarea');
     textarea.innerHTML = value;
@@ -183,6 +170,7 @@ function escapeCode(value) {
     })[character]);
 }
 
+// Applica una sintassi leggibile per JSON, mcfunction e linguaggi comuni.
 function highlightCode(source, language) {
     const decodedSource = decodeCodeEntities(source);
     const escaped = escapeCode(decodedSource);
@@ -236,6 +224,7 @@ function highlightCode(source, language) {
     return escaped;
 }
 
+// Trasforma i blocchi Markdown in righe numerate e preserva il testo originale per la copia.
 function highlightCodeBlocks() {
     content.querySelectorAll('pre code').forEach(code => {
         const languageMatch = Array.from(code.classList).find(className => className.startsWith('language-'));
@@ -255,6 +244,7 @@ function highlightCodeBlocks() {
     });
 }
 
+// Copia il codice usando l'API moderna oppure il fallback per browser limitati.
 async function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(text);
@@ -272,6 +262,7 @@ async function copyText(text) {
     if (!copied) throw new Error('Impossibile copiare');
 }
 
+// Aggiunge lingua ed azione copia a ogni blocco di codice renderizzato.
 function addCodeCopyButtons() {
     content.querySelectorAll('pre').forEach(pre => {
         const codeElement = pre.querySelector('code');
@@ -309,6 +300,7 @@ function addCodeCopyButtons() {
     });
 }
 
+// Converte i dati configurati in .mc-recipe-viewer in una griglia crafting Minecraft.
 function buildRecipeViewers() {
     content.querySelectorAll('.mc-recipe-viewer').forEach(viewer => {
         const pattern = (viewer.dataset.pattern || '').split('/').map(row => row.padEnd(3, '.').slice(0, 3));
@@ -410,6 +402,7 @@ function buildRecipeViewers() {
     });
 }
 
+// Crea uno slot vuoto quando il pattern contiene . oppure spazio.
 function createEmptyRecipeSlot() {
     const slot = document.createElement('div');
     slot.className = 'minecraft-item-slot minecraft-empty-slot';
@@ -417,6 +410,7 @@ function createEmptyRecipeSlot() {
     return slot;
 }
 
+// Genera un'immagine texture con resa pixelata e testo accessibile.
 function createMinecraftItemImage(source, name) {
     const image = document.createElement('img');
     image.className = 'minecraft-item-image';
@@ -429,7 +423,27 @@ function createMinecraftItemImage(source, name) {
     return image;
 }
 
+// Funzione per costruire l'accordion delle categorie wiki.
+// Mantiene aperta una sola categoria wiki alla volta e rende tutto chiuso all'avvio.
+function buildWikiAccordion() {
+    const accordions = content.querySelectorAll('.wiki-category-tree');
+    accordions.forEach(tree => {
+        const details = Array.from(tree.children).filter(element =>
+            element.tagName === 'DETAILS'
+        );
+        details.forEach(detail => {
+            detail.open = false;
+            detail.addEventListener('toggle', () => {
+                if (!detail.open) return;
+                details.forEach(other => {
+                    if (other !== detail) other.open = false;
+                });
+            });
+        });
+    });
+}
 
+// Costruisce l'indice laterale dalle intestazioni della pagina corrente.
 function buildTableOfContents() {
     const headings = content.querySelectorAll('h2, h3');
     tocList.innerHTML = '';
@@ -450,6 +464,7 @@ function buildTableOfContents() {
     });
 }
 
+// Nasconde i collegamenti alle release senza la relativa pagina wiki.
 async function updateWikiVersionLinks() {
     const links = content.querySelectorAll('.wiki-version-nav a');
     await Promise.all(Array.from(links).map(async link => {
@@ -462,6 +477,7 @@ async function updateWikiVersionLinks() {
     }));
 }
 
+// Genera i collegamenti precedente/successiva controllando che esistano nella release.
 async function buildPagination(page) {
     pagination.innerHTML = '';
     const previous = pages.find(item => item.id === page.previous);
@@ -486,6 +502,7 @@ async function buildPagination(page) {
     }
 }
 
+// Carica, sanitizza e renderizza una pagina Markdown evitando risposte concorrenti obsolete.
 async function loadPage(id, updateHistory = true) {
     const page = findPage(id);
     const requestId = ++loadRequest;
@@ -536,6 +553,7 @@ async function loadPage(id, updateHistory = true) {
         highlightCodeBlocks();
         addCodeCopyButtons();
         buildRecipeViewers();
+        buildWikiAccordion();
         await buildPagination(page);
         if (requestId !== loadRequest) return;
         await updateWikiVersionLinks();
@@ -556,6 +574,7 @@ async function loadPage(id, updateHistory = true) {
     }
 }
 
+// Indicizza una sola volta i contenuti disponibili nella release selezionata.
 async function buildSearchIndex() {
     await Promise.all(pages.map(async page => {
         if (searchCache.has(cacheKey(page))) return;
@@ -574,6 +593,7 @@ async function buildSearchIndex() {
     }));
 }
 
+// Cerca titolo e testo, mostrando gli estratti nel menu dei risultati.
 async function runSearch(query) {
     const normalized = query.trim().toLowerCase();
     if (!normalized) {
@@ -608,6 +628,7 @@ async function runSearch(query) {
     searchResults.hidden = false;
 }
 
+// Ritarda la ricerca per evitare richieste e aggiornamenti ad ogni singolo tasto.
 searchInput.addEventListener('input', event => {
     window.clearTimeout(searchTimer);
     searchTimer = window.setTimeout(() => runSearch(event.target.value), 180);
@@ -621,6 +642,7 @@ searchInput.addEventListener('keydown', event => {
     }
 });
 
+// Gestisce scorciatoie, Escape e chiusura accessibile del menu mobile.
 document.addEventListener('keydown', event => {
     if (event.key === '/' && document.activeElement !== searchInput) {
         event.preventDefault();
@@ -656,11 +678,6 @@ sidebar.addEventListener('click', event => {
 versionSelect.addEventListener('change', async event => {
     selectedVersion = event.target.value;
     breadcrumbVersion.textContent = releaseLabels[selectedVersion];
-    try {
-        localStorage.setItem('voidblock-minecraft-version', selectedVersion);
-    } catch {
-        // The selection remains valid for the current session.
-    }
 
     searchCache.clear();
     await updateSidebarAvailability();

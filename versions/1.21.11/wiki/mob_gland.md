@@ -1,33 +1,76 @@
 # Ghiandola del mob
 
-<nav class="wiki-category-nav" aria-label="Categorie wiki">
-  <a href="#mob_gland">Oggetti</a>
-  <a href="#mob_gland">Mob</a>
-  <a href="#recipes">Ricette</a>
-  <a href="#structure">Struttura</a>
-</nav>
+## Descrizione
 
-<div class="wiki-hero">
-  <div class="wiki-hero-art" aria-label="Anteprima Ghiandola del mob">G</div>
+La **Ghiandola del mob** è un componente di Voidblock utilizzato per ricette e meccaniche leggendarie. Può essere ottenuta eliminando una creatura compatibile con il datapack.
+
+<div class="docs-callout">
+  <p><strong>Nota:</strong> quantità e probabilità dipendono dalla configurazione della build. Conserva sempre una copia del mondo prima di modificare i loot table.</p>
 </div>
 
-<div class="wiki-info-grid">
-  <div><strong>Tipo</strong><span>Ingrediente</span></div>
-  <div><strong>Stack</strong><span>64</span></div>
-  <div><strong>Rarità</strong><span>Comune</span></div>
-  <div><strong>Namespace</strong><span>voidblock</span></div>
+<div class="wiki-entry-layout">
+  <aside class="wiki-entry-info" aria-label="Informazioni oggetto">
+    <div class="wiki-entry-info-header">
+      <span>Entry information</span>
+      <img src="https://minecraft.wiki/images/Invicon_Ghast_Tear.png" alt="Ghiandola del mob">
+    </div>
+    <div class="wiki-entry-info-row">
+      <span>Nome</span>
+      <strong>Ghiandola del mob</strong>
+    </div>
+    <div class="wiki-entry-info-row">
+      <span>ID</span>
+      <code>voidblock:mob_gland</code>
+    </div>
+    <div class="wiki-entry-info-row">
+      <span>Tipo</span>
+      <strong>Ingrediente</strong>
+    </div>
+    <div class="wiki-entry-info-row">
+      <span>Stackabile</span>
+      <strong>Sì (64)</strong>
+    </div>
+    <div class="wiki-entry-info-row">
+      <span>Rarità</span>
+      <strong>Comune</strong>
+    </div>
+    <div class="wiki-entry-info-row">
+      <span>Release</span>
+      <strong>Voidblock 7.0.0</strong>
+    </div>
+  </aside>
 </div>
 
-<nav class="wiki-version-nav" aria-label="Versioni Minecraft">
-  <a href="#mob_gland">Minecraft 26.3</a>
-  <a href="#mob_gland">Minecraft 26.2</a>
-  <a href="#mob_gland">Minecraft 26.1</a>
-  <a href="#mob_gland">Minecraft 1.21.11</a>
-</nav>
+<div class="wiki-entry-gallery" aria-label="Esempi della release 1.21.11">
+  <figure>
+    <img src="../images/posts/Voidblock/7.2.X_LTS/je-1.21.11-7.2.0_rc1.webp" alt="Voidblock 7.2.0 su Minecraft 1.21.11">
+    <figcaption>Voidblock 7.2.0 su Minecraft 1.21.11</figcaption>
+  </figure>
+  <figure>
+    <img src="../images/posts/Voidblock/7.1.0/je-1.21.10-7.1.0_rc1.webp" alt="Voidblock 7.1.0 RC1">
+    <figcaption>Voidblock 7.1.0 RC1</figcaption>
+  </figure>
+  <figure>
+    <img src="../images/posts/Voidblock/7.0.0/je-1.21-1.21.5_7.0.1_stable.webp" alt="Voidblock 7.0.1 stabile">
+    <figcaption>Voidblock 7.0.1 stabile</figcaption>
+  </figure>
+  <figure>
+    <img src="../images/posts/Voidblock/7.0.0/je-1.21-1.21.5-7.0.0_dev1.webp" alt="Voidblock 7.0.0 sviluppo">
+    <figcaption>Voidblock 7.0.0 in sviluppo</figcaption>
+  </figure>
+  <figure>
+    <img src="../images/posts/Voidblock/6.1.0/je-1.21.4-6.1.0_pre1.webp" alt="Voidblock 6.1.0 prerelease">
+    <figcaption>Voidblock 6.1.0 prerelease</figcaption>
+  </figure>
+  <figure>
+    <img src="../images/posts/Voidblock/Logo%20Voidblock%207.0.0.webp" alt="Logo Voidblock 7.0.0">
+    <figcaption>Logo Voidblock 7.0.0</figcaption>
+  </figure>
+</div>
 
 ## Ottenimento
 
-La Ghiandola del mob può essere ottenuta eliminando una creatura definita nel datapack di Voidblock.
+La tabella seguente mostra le fonti di esempio previste dalla documentazione.
 
 | Fonte | Probabilità | Quantità |
 | --- | ---: | ---: |
@@ -35,23 +78,47 @@ La Ghiandola del mob può essere ottenuta eliminando una creatura definita nel d
 | Mob raro | 60% | 1-2 |
 | Bottino ambientale | 10% | 1 |
 
-<nav class="wiki-category-tree" aria-label="Categorie contenuti Voidblock">
-  <details open>
-    <summary>Arcane</summary>
+## Ricette consigliate
+
+<div class="wiki-recipe-links">
+  <a href="#recipes">
+    <img src="https://minecraft.wiki/images/Invicon_Grass_Block.png" alt="">
+    <span><strong>Blocco erba speciale</strong><small>Ricetta di crafting</small></span>
+  </a>
+  <a href="#recipes">
+    <img src="https://minecraft.wiki/images/Invicon_Torch.png" alt="">
+    <span><strong>Torcia Voidblock</strong><small>Componente illuminante</small></span>
+  </a>
+</div>
+
+## Contenuti correlati
+
+<nav class="wiki-category-tree" aria-label="Contenuti correlati Voidblock">
+  <details>
+    <summary>Componenti</summary>
     <div class="wiki-category-items">
-      <a href="#mob_gland"><span aria-hidden="true">A</span> Stabilized Enchanter</a>
-      <a href="#mob_gland"><span aria-hidden="true">A</span> Arcane Catalyst</a>
-      <a href="#mob_gland"><span aria-hidden="true">R</span> Tainted Refinery</a>
-      <a href="#mob_gland"><span aria-hidden="true">S</span> Spawner Cage</a>
-      <a href="#mob_gland"><span aria-hidden="true">C</span> Soul Flower</a>
+      <a href="#mob_gland"><img src="https://minecraft.wiki/images/Invicon_Ghast_Tear.png" alt="">Ghiandola del mob</a>
+      <a href="#crystal_block"><img src="https://minecraft.wiki/images/Invicon_Amethyst_Shard.png" alt="">Cristallo Voidblock</a>
     </div>
   </details>
-  <details><summary>Building Blocks</summary><div class="wiki-category-items"><a href="#mob_gland">Blocchi Voidblock</a></div></details>
-  <details><summary>Components</summary><div class="wiki-category-items"><a href="#mob_gland">Ghiandola del mob</a></div></details>
-  <details><summary>Equipment</summary><div class="wiki-category-items"><a href="#mob_gland">Equipaggiamento</a></div></details>
-  <details><summary>Machines</summary><div class="wiki-category-items"><a href="#mob_gland">Macchine</a></div></details>
-  <details><summary>Nuclear</summary><div class="wiki-category-items"><a href="#mob_gland">Strutture nucleari</a></div></details>
-  <details><summary>Particle Accelerator</summary><div class="wiki-category-items"><a href="#mob_gland">Acceleratori</a></div></details>
-  <details><summary>Logistics</summary><div class="wiki-category-items"><a href="#mob_gland">Trasporto</a></div></details>
-  <details><summary>Resources</summary><div class="wiki-category-items"><a href="#mob_gland">Risorse</a></div></details>
+  <details>
+    <summary>Ricette</summary>
+    <div class="wiki-category-items">
+      <a href="#recipes"><img src="https://minecraft.wiki/images/Invicon_Grass_Block.png" alt="">Blocco erba speciale</a>
+      <a href="#recipes"><img src="https://minecraft.wiki/images/Invicon_Torch.png" alt="">Torcia Voidblock</a>
+    </div>
+  </details>
+  <details>
+    <summary>Tecnica</summary>
+    <div class="wiki-category-items">
+      <a href="#structure"><img src="https://minecraft.wiki/images/Invicon_Crafting_Table.png" alt="">Struttura della mappa</a>
+      <a href="#code"><img src="https://minecraft.wiki/images/Invicon_Book.png" alt="">Codice e datapack</a>
+    </div>
+  </details>
+  <details>
+    <summary>Risorse</summary>
+    <div class="wiki-category-items">
+      <a href="#mob_gland"><img src="https://minecraft.wiki/images/Invicon_Diamond.png" alt="">Loot dei mob</a>
+    </div>
+  </details>
 </nav>
