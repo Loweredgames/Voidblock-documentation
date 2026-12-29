@@ -337,6 +337,13 @@ a {
     text-decoration: none;
 }
 
+.docs-last-update {
+    margin: 1.25rem 0 0;
+    text-align: center;
+    color: var(--docs-muted);
+    font-size: 0.78rem;
+}
+
 .docs-breadcrumb a:hover,
 .docs-breadcrumb a:focus-visible {
     color: var(--docs-text);

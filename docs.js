@@ -39,6 +39,7 @@ const sidebarNav = document.getElementById('docs-sidebar-nav');
 const versionSelect = document.getElementById('docs-version-select');
 const breadcrumbVersion = document.getElementById('docs-breadcrumb-version');
 const breadcrumbPage = document.getElementById('docs-breadcrumb-page');
+const lastUpdate = document.getElementById('docs-last-update');
 const searchCache = new Map();
 
 let selectedVersion = documentationConfig.defaultVersion;
@@ -90,6 +91,25 @@ buildVersionPicker();
 buildSidebar();
 versionSelect.value = selectedVersion;
 breadcrumbVersion.textContent = releaseLabels[selectedVersion];
+
+async function syncLastUpdateFromMainIndex() {
+    try {
+        const response = await fetch('../index.html', { cache: 'no-cache' });
+        if (!response.ok) return;
+
+        const html = await response.text();
+        const mainDocument = new DOMParser().parseFromString(html, 'text/html');
+        const updateText = Array.from(mainDocument.querySelectorAll('i'))
+            .map(element => element.textContent.trim())
+            .find(text => text.startsWith('Ultimo Aggiornamento:'));
+
+        if (updateText) lastUpdate.textContent = updateText;
+    } catch {
+        // The markup fallback remains available if the main page cannot be read.
+    }
+}
+
+syncLastUpdateFromMainIndex();
 
 function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, character => ({
