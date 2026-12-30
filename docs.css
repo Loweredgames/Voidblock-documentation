@@ -74,6 +74,7 @@ a {
 
 #google_translate_element {
     top: 0.75rem !important;
+    position: fixed !important;
 }
 
 .docs-header-inner {
@@ -1476,6 +1477,7 @@ a {
 @media (max-width: 760px) {
     #google_translate_element {
         top: 0.5rem !important;
+        position: fixed !important;
     }
 
     .docs-wiki-layout {
