@@ -72,6 +72,10 @@ a {
     backdrop-filter: blur(12px);
 }
 
+#google_translate_element {
+    top: 0.75rem !important;
+}
+
 .docs-header-inner {
     height: 100%;
     max-width: 1500px;
@@ -133,6 +137,7 @@ a {
     width: 100%;
     max-width: 340px;
     min-width: 0;
+    margin-right: 110px;
 }
 
 .docs-version-picker {
@@ -1469,6 +1474,10 @@ a {
 }
 
 @media (max-width: 760px) {
+    #google_translate_element {
+        top: 0.5rem !important;
+    }
+
     .docs-wiki-layout {
         display: block;
         max-width: 760px;
@@ -1512,6 +1521,7 @@ a {
         max-width: none;
         justify-self: stretch;
         margin-left: 0;
+        margin-right: 0;
     }
 
 
